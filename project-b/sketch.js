@@ -392,22 +392,14 @@ class Vine {
           let turnRange = PI / 4;
           let jitter = 0.05;
 
-          let randomNum = random();
-          if (randomNum < branchChance) {
+          if (random() < 0.02) {
             if (b.depth < 3) {
               if (this.branches.length < this.maxBranches) {
-                let a1 = b.angle + random(-turnRange, turnRange);
-                let a2 = b.angle + random(-turnRange, turnRange);
+                let newAngle = b.angle + random(-turnRange, turnRange);
 
                 this.branches.push({
                   points: [{ x: nx, y: ny }],
-                  angle: a1,
-                  depth: b.depth + 1,
-                  growing: true,
-                });
-                this.branches.push({
-                  points: [{ x: nx, y: ny }],
-                  angle: a2,
+                  angle: newAngle,
                   depth: b.depth + 1,
                   growing: true,
                 });
@@ -418,6 +410,7 @@ class Vine {
           } else {
             b.angle = b.angle + random(-jitter, jitter);
           }
+
         } else {
           b.growing = false;
         }
